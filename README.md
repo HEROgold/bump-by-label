@@ -1,6 +1,6 @@
 # bump-by-label
 
-![](https://img.shields.io/badge/current_version-v5.1.0-blue)
+![](https://img.shields.io/badge/current_version-v5.1.1-blue)
 
 ## Overview
 
