@@ -1,8 +1,12 @@
 version: 2
 updates:
   # Workflows and action.yml pin actions by SHA with the version in a comment.
-  # Dependabot moves both together.
+  # Dependabot moves both together. The group puts every update into one PR
+  # per week, so a week of updates gives one bump at most.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
