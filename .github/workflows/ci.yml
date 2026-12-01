@@ -23,6 +23,7 @@ permissions:
 jobs:
   shellcheck:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: git ls-files -z '*.sh' '*.bash' | xargs -0 shellcheck
@@ -30,6 +31,7 @@ jobs:
   unit:
     name: unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install bats
@@ -41,6 +43,7 @@ jobs:
   ecosystems:
     name: ecosystem (${{ matrix.suite }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -138,6 +141,7 @@ jobs:
   e2e:
     name: end-to-end (uses ./)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -201,6 +205,7 @@ jobs:
     if: always()
     needs: [shellcheck, unit, ecosystems, e2e]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Fail if a check failed or was cancelled
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
